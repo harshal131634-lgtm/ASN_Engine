@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASN & ISP Intelligence Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="logo.css">
+</head>
+<body>
+  <div class="ambient orb-one"></div><div class="ambient orb-two"></div>
+  <main>
+    <nav><a class="brand" href="#" aria-label="ASN and ISP Intelligence Engine home"><svg class="brand-logo" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 12 22 5l14 7v16L22 39 8 28Z"/><path d="m8 12 14 8 14-8M22 20v19"/><circle cx="8" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="22" cy="39" r="3"/></svg><span class="brand-name">ASN <b>&amp;</b> ISP<small>INTELLIGENCE ENGINE</small></span></a><span class="status"><i></i> PASSIVE INTELLIGENCE</span></nav>
+    <section class="hero">
+      <p class="eyebrow">AUTONOMOUS NETWORK INTELLIGENCE</p>
+      <h1>ASN & ISP<br><em>Intelligence Engine.</em></h1>
+      <p class="lede">Turn a public IP into a proof-ready routing and ISP intelligence report—without active scanning.</p>
+      <form id="lookupForm" class="search" novalidate>
+        <label for="ipInput">PUBLIC IPV4 ADDRESS</label>
+        <div><input id="ipInput" autocomplete="off" inputmode="decimal" placeholder="e.g. 8.8.8.8" value="8.8.8.8"><button id="scanButton" type="submit">Analyze <span>→</span></button></div>
+        <p id="formError" role="alert"></p>
+      </form>
+      <div class="quick"><button data-ip="8.8.8.8">Google DNS</button><button data-ip="1.1.1.1">Cloudflare DNS</button><button data-ip="208.67.222.222">OpenDNS</button></div>
+    </section>
+
+    <section id="loading" class="loading hidden"><span></span><p>Building routing intelligence <b id="stage">01</b> / 04</p></section>
+    <section id="report" class="report hidden">
+      <header class="report-head"><div><p class="eyebrow">INTELLIGENCE REPORT</p><h2 id="reportIp">—</h2><p id="reportTime" class="muted"></p></div><div class="actions"><button class="ghost" id="jsonBtn">Export JSON</button><button class="primary" id="pdfBtn">Download PDF</button></div></header>
+      <div class="metrics">
+        <article><span>ASN</span><strong id="asn">—</strong></article><article><span>COUNTRY</span><strong id="country">—</strong></article><article><span>ROUTING PREFIX</span><strong id="prefix">—</strong></article><article><span>RISK SIGNAL</span><strong id="risk">—</strong></article>
+      </div>
+      <div class="grid">
+        <article class="card identity"><div class="card-title"><span>01</span><h3>Network identity</h3></div><dl><div><dt>Organization</dt><dd id="org">—</dd></div><div><dt>Registry</dt><dd id="registry">—</dd></div><div><dt>Network owner</dt><dd id="owner">—</dd></div><div><dt>Location</dt><dd id="location">—</dd></div></dl></article>
+        <article class="card routes"><div class="card-title"><span>02</span><h3>Announced prefixes</h3></div><div id="prefixList" class="prefix-list"></div><p class="muted tiny">Prefixes are publicly announced BGP routes associated with the resolved ASN.</p></article>
+        <article class="card contacts"><div class="card-title"><span>03</span><h3>ISP & routing context</h3></div><dl><div><dt>ISP</dt><dd id="isp">—</dd></div><div><dt>Abuse contact</dt><dd id="abuse">Not published by source</dd></div><div><dt>Peering context</dt><dd id="peering">—</dd></div></dl></article>
+        <article class="card risk-card"><div class="card-title"><span>04</span><h3>Risk synopsis</h3></div><div id="riskBadge" class="risk-badge neutral">Awaiting reputation signal</div><p id="summary">This assessment will combine passive routing data with optional public reputation signals.</p><p id="vtNote" class="muted tiny"></p></article>
+      </div>
+      <section class="provenance"><div><p class="eyebrow">DATA PROVENANCE</p><h3>Evidence trail</h3></div><div id="sources" class="sources"></div></section>
+      <p class="disclaimer">Authorized use only. This tool performs passive public-data lookups; it does not scan, probe, or access the target network.</p>
+    </section>
+  </main>
+  <footer>ASN &amp; ISP INTELLIGENCE ENGINE <span>•</span> PASSIVE PUBLIC-DATA LOOKUP</footer>
+  <script src="app.js"></script>
+</body>
+</html>
